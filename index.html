@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Creative OS Preview</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="sidebar" aria-label="Creative OS navigation">
+        <div class="brand">
+          <div class="brand-mark">CO</div>
+          <div>
+            <strong>Creative OS</strong>
+            <span>Private creative workspace</span>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <button class="nav-item active" data-panel="command">
+            <span>⌘</span>
+            Command Center
+          </button>
+          <button class="nav-item" data-panel="library">
+            <span>▦</span>
+            Library
+          </button>
+          <button class="nav-item" data-panel="screenplay">
+            <span>✎</span>
+            Draft Editor
+          </button>
+          <button class="nav-item" data-panel="memory">
+            <span>◎</span>
+            Memory
+          </button>
+          <button class="nav-item" data-panel="mcp">
+            <span>◇</span>
+            Integrations
+          </button>
+        </nav>
+
+        <div class="connector-list">
+          <p>Connected sources</p>
+          <div><span class="dot live"></span> Final Draft scripts</div>
+          <div><span class="dot live"></span> Lyrics and notes</div>
+          <div><span class="dot live"></span> PDFs and outlines</div>
+          <div><span class="dot"></span> Mood boards</div>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <header class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">A private desktop home for every creative project</p>
+            <h1>Your scripts, lyrics, notes, and references in one intelligent workspace.</h1>
+            <p>
+              Search across years of work, recover useful ideas instantly, and
+              review smart edit suggestions before anything changes.
+            </p>
+            <div class="hero-actions">
+              <button class="primary" id="runIndex">Sync Creative Library</button>
+              <button class="secondary" id="openBrief">View Product Summary</button>
+            </div>
+          </div>
+          <img
+            src="assets/creative-os-workspace.png"
+            alt="Creative workspace with connected documents and visual references"
+          />
+        </header>
+
+        <section class="status-band">
+          <div>
+            <strong id="indexedCount">14,280</strong>
+            <span>searchable creative passages</span>
+          </div>
+          <div>
+            <strong>42</strong>
+            <span>projects mapped</span>
+          </div>
+          <div>
+            <strong>8 yrs</strong>
+            <span>creative history remembered</span>
+          </div>
+          <div>
+            <strong>FDX</strong>
+            <span>draft-safe edit review</span>
+          </div>
+        </section>
+
+        <section class="panel active" id="command">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Smart Search</p>
+              <h2>Find the right scene, lyric, note, or reference without digging through folders</h2>
+            </div>
+            <span class="badge">Library search</span>
+          </div>
+          <div class="search-bar">
+            <input
+              id="queryInput"
+              value="Find scenes where the lead hides grief behind humor, and compare that voice to the newest song lyrics."
+              aria-label="Creative library search query"
+            />
+            <button id="searchButton">Search</button>
+          </div>
+          <div class="results-grid" id="resultsGrid"></div>
+        </section>
+
+        <section class="panel" id="library">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Creative Library</p>
+              <h2>Every project stays organized by source, format, and purpose</h2>
+            </div>
+            <span class="badge">Private by design</span>
+          </div>
+          <div class="library-grid" id="libraryGrid"></div>
+        </section>
+
+        <section class="panel" id="screenplay">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Draft Review</p>
+              <h2>Review screenplay edits in context before they touch the source file</h2>
+            </div>
+            <span class="badge">Screenplay-ready</span>
+          </div>
+          <div class="editor-layout">
+            <article class="script-page">
+              <div class="script-line slug">INT. DINER - NIGHT</div>
+              <div class="script-line action">
+                Rain needles the windows. MAYA studies the untouched pie like it
+                might confess first.
+              </div>
+              <div class="script-line character">MAYA</div>
+              <div class="script-line dialogue">
+                I am fine. Historically, pie and I have a very healing
+                relationship.
+              </div>
+              <div class="script-line action marked">
+                She smiles too quickly. The room does not believe her.
+              </div>
+            </article>
+            <aside class="edit-card">
+              <h3>Suggested revision</h3>
+              <p>
+                Strengthen the contrast between humor and grief while preserving
+                the character's defensive rhythm.
+              </p>
+              <div class="diff">
+                <span>- She smiles too quickly. The room does not believe her.</span>
+                <span>+ She smiles before the hurt can arrive. The room catches it anyway.</span>
+              </div>
+              <button id="applyEdit">Approve Draft Update</button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="panel" id="memory">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Project Memory</p>
+              <h2>The workspace remembers tone, canon, preferences, and past decisions</h2>
+            </div>
+            <span class="badge">Persistent</span>
+          </div>
+          <div class="memory-list" id="memoryList"></div>
+        </section>
+
+        <section class="panel" id="mcp">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Connected Tools</p>
+              <h2>Add new sources and workflows as the creative system grows</h2>
+            </div>
+            <span class="badge">Expandable</span>
+          </div>
+          <div class="module-grid" id="moduleGrid"></div>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="briefDialog">
+      <form method="dialog">
+        <button class="close" aria-label="Close">×</button>
+        <p class="eyebrow">Product summary</p>
+        <h2>A finished desktop workspace for serious creative teams.</h2>
+        <p>
+          Creative OS gives writers, artists, and producers one private place to
+          search every project, preserve creative memory, and review
+          intelligent suggestions across scripts, lyrics, notes, PDFs, shot
+          lists, and references.
+        </p>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
